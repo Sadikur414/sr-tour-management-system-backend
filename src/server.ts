@@ -2,15 +2,16 @@
 
 import { Server } from "http"
 import mongoose from "mongoose"
-import { app } from "./app"
+
 import { envVars } from "./app/config/env"
+import app from "./app"
 
 let server: Server
 const startServer = async () => {
     try {
         await mongoose.connect(envVars.DB_URL)
         server = app.listen(5000, () => {
-         console.log("Seerver is listening on port 5000 ")
+            console.log("Server is listening on port 5000 ")
         })
     }
     catch (error) {
@@ -35,6 +36,7 @@ process.on("unhandledRejection", (error) => {
     }
     process.exit(1)
 })
+
 
 process.on("uncaughtException", (error) => {
     console.log("Unhandled Exception detected ....... Server shutting down......", error);
