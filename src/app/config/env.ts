@@ -21,4 +21,5 @@ const loadEnvVariable = (): EnvConfig => {
     }
 }
 
+
 export const envVars = loadEnvVariable()
